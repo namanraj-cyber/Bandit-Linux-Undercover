@@ -30,8 +30,8 @@ I maintain notes about the commands, techniques, and concepts I encounter while 
 | 10 → 11 |  Completed |
 | 11 → 12 |  Completed |
 | 12 → 13 |  Completed |
-| 13 → 14 |  Pending |
-| 14 → 15 |  Pending |
+| 13 → 14 |  Completed |
+| 14 → 15 |  Completed |
 
 ## Repository Structure
 
