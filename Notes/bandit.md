@@ -883,8 +883,139 @@ tar -cjf archive.tar.bz2 directory/
 ```bash
 tar xf data6
 ```
+## Level 13–14: File Transfer, SSH Keys and Permissions
+
+### 1. `scp` — Secure Copy
+Transfers files securely between local and remote computers using SSH.
+
+**Syntax:**
+```bash
+scp [options] source destination
+```
+
+**Example:**
+```bash
+scp -P 2220 bandit13@bandit.labs.overthewire.org:/home/bandit13/sshkey.private .
+```
+
+- `-P` — Specifies the SSH port.
+- `user@host` — Remote username and hostname.
+- `:` — Separates the remote host from the file path.
+- `.` — Current local directory (destination).
+
+### 2. `ifconfig` — Network Interface Configuration
+Displays network interfaces and their IP addresses.
+
+```bash
+ifconfig
+```
+
+- `eth0` — A common network interface name.
+- `inet` — Displays the IPv4 address.
+
+### 3. `pwd` — Print Working Directory
+Displays the full path of the current directory.
+
+```bash
+pwd
+```
+
+### 4. `chmod` — Change File Permissions
+Changes permissions of files and directories.
+
+**Permission values:**
+
+| Number | Permission |
+|---|---|
+| 0 | `---` No permission |
+| 1 | `--x` Execute |
+| 2 | `-w-` Write |
+| 3 | `-wx` Write + Execute |
+| 4 | `r--` Read |
+| 5 | `r-x` Read + Execute |
+| 6 | `rw-` Read + Write |
+| 7 | `rwx` All permissions |
+
+**Permission categories:**
+- `u` — User/owner
+- `g` — Group
+- `o` — Others
+- `a` — All
+
+**Examples:**
+```bash
+chmod g-r file.txt
+```
+Removes read permission from the group.
+
+```bash
+chmod a+rwx file.txt
+```
+Gives everyone read, write and execute permissions.
+
+### 5. `ssh -i` — SSH Using a Private Key
+Connects to a remote system using a specified private key.
+
+**Syntax:**
+```bash
+ssh -i private_key username@hostname -p PORT
+```
+
+**Example:**
+```bash
+ssh -i sshkey.private bandit14@bandit.labs.overthewire.org -p 2220
+```
+
+- `-i` — Specifies the private key.
+- `-p` — Specifies the SSH port (lowercase).
 
 ---
+
+## Level 14–15: Netcat
+
+### 6. `nc` — Netcat
+A networking utility used to establish connections and send or receive data.
+
+**Syntax:**
+```bash
+nc hostname port
+```
+
+**Example:**
+```bash
+nc localhost 30000
+```
+
+- `localhost` — Refers to the same machine (commonly `127.0.0.1` for IPv4).
+- `30000` — Destination port.
+- `nc` — Starts Netcat.
+
+### 7. `umask` — User File Creation Mode Mask
+Controls which permissions are removed from the default permissions of newly created files and directories.
+
+```bash
+umask
+```
+Displays the current mask.
+
+```bash
+umask -S
+```
+Displays the mask in symbolic form.
+
+**Permission categories:**
+- `u` — User/owner
+- `g` — Group
+- `o` — Others
+
+**Example:**
+```bash
+umask u+rw,g+w,o+wx
+```
+Changes the current mask using symbolic permissions.
+
+**Note:** `umask` affects newly created files and directories; it does not change permissions of existing files.
+
 
 # Current Progress
 
@@ -904,8 +1035,8 @@ tar xf data6
 | 10–11 | `echo`, `base64` | ✅ |
 | 11–12 | `tr`, ROT13 | ✅ |
 | 12–13 | `xxd`, `mv`, `gzip`, `bzip2`, `tar` | ✅ |
-| 13–14 | Upcoming | ⬜ |
-| 14–15 | Upcoming | ⬜ |
+| 13–14 | Upcoming | ✅ |
+| 14–15 | Upcoming | ✅ |
 
 ---
 
