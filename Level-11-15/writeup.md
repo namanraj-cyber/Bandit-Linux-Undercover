@@ -150,11 +150,154 @@ tar xf data6
 - Compression using `gzip` and `bzip2`.
 - Archive creation and extraction using `tar`.
 
-## Upcoming Levels
+## Level 13–14: File Transfer, SSH Keys and Permissions
 
-- [ ] Level 13 → 14
-- [ ] Level 14 → 15
+### 1. `scp` — Secure Copy Protocol
 
-I'll update this section as I solve the remaining challenges.
+Used to securely transfer files between local and remote computers through SSH.
 
-**Commands covered:** `tr`, `xxd`, `mv`, `gzip`, `bzip2`, `tar`.
+**Syntax:**
+```bash
+scp [options] source destination
+```
+
+**Example:**
+```bash
+scp -P 2220 bandit13@bandit.labs.overthewire.org:/home/bandit13/sshkey.private .
+```
+
+- `scp` — Starts secure file transfer.
+- `-P 2220` — Specifies the SSH port.
+- `user@host` — Remote username and hostname.
+- `:` — Separates the remote host from its file path.
+- `.` — Copies the file into the current local directory.
+
+### 2. `ifconfig` — Network Interface Configuration
+
+Displays network interface information, including IP addresses.
+
+```bash
+ifconfig
+```
+
+- `eth0` — Common name for a network interface.
+- `inet` — Shows its IPv4 address.
+
+### 3. `pwd` — Print Working Directory
+
+Displays the full path of the directory you are currently in.
+
+```bash
+pwd
+```
+
+### 4. `chmod` — Change File Permissions
+
+Used to modify permissions of files and directories.
+
+**Permission values:**
+
+| Number | Permission | Meaning |
+|---|---|---|
+| 0 | `---` | No permission |
+| 1 | `--x` | Execute |
+| 2 | `-w-` | Write |
+| 3 | `-wx` | Write + Execute |
+| 4 | `r--` | Read |
+| 5 | `r-x` | Read + Execute |
+| 6 | `rw-` | Read + Write |
+| 7 | `rwx` | All permissions |
+
+**Permission categories:**
+
+- `u` — User/owner
+- `g` — Group
+- `o` — Others
+- `a` — All users
+
+**Examples:**
+
+```bash
+chmod g-r file.txt
+```
+Removes read permission from the group.
+
+```bash
+chmod a+rwx file.txt
+```
+Gives everyone read, write and execute permissions.
+
+### 5. `ssh -i` — SSH Authentication Using a Private Key
+
+The `-i` option specifies the private key file used for authentication.
+
+**Syntax:**
+```bash
+ssh -i private_key username@hostname -p PORT
+```
+
+**Example:**
+```bash
+ssh -i /home/user/sshkey.private bandit14@bandit.labs.overthewire.org -p 2220
+```
+
+- `-i` — Specifies the identity/private key file.
+- `-p` — Specifies the SSH port (lowercase).
+
+---
+
+## Level 14–15: Netcat
+
+### 6. `nc` — Netcat
+
+Netcat is a command-line networking utility used to establish connections and send or receive data over a network.
+
+**Syntax:**
+```bash
+nc [options] hostname port
+```
+
+**Example:**
+```bash
+nc localhost 30000
+```
+
+- `nc` — Runs Netcat.
+- `localhost` — Connects to the same machine.
+- `30000` — Specifies the destination port.
+
+**Important terms:**
+
+- `localhost` — Refers to the local machine; commonly resolves to `127.0.0.1` for IPv4.
+- `port` — A logical endpoint used by network applications to communicate.
+- `30000` — The destination port in this example.
+
+### 7. `umask` — User File Creation Mode Mask
+
+Controls which permissions are removed from the default permissions when new files and directories are created.
+
+**Syntax:**
+```bash
+umask
+```
+
+Displays the current mask.
+
+```bash
+umask -S
+```
+
+Displays the mask in symbolic form.
+
+**Permission categories:**
+
+- `u` — User/owner
+- `g` — Group
+- `o` — Others
+
+**Example:**
+```bash
+umask u+rw,g+w,o+wx
+```
+
+Changes the current mask using symbolic permissions.
