@@ -1035,8 +1035,8 @@ Changes the current mask using symbolic permissions.
 | 10–11 | `echo`, `base64` | ✅ |
 | 11–12 | `tr`, ROT13 | ✅ |
 | 12–13 | `xxd`, `mv`, `gzip`, `bzip2`, `tar` | ✅ |
-| 13–14 | Upcoming | ✅ |
-| 14–15 | Upcoming | ✅ |
+| 13–14 |  | ✅ |
+| 14–15 |  | ✅ |
 
 ---
 
